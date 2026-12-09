@@ -13,6 +13,10 @@ Optional:
     - tags
     - tags_all
     - tier
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -26,6 +30,11 @@ EOT
     tier               = optional(string)
     operating_regions = list(object({
       region_name = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
